@@ -81,3 +81,18 @@ class TimelineTests(unittest.TestCase):
             edited = load(path)
             self.assertEqual(edited['shots'][1]['frame'], 76)
             self.assertEqual(edited['mouths'][0]['cues'], [2])
+
+    def test_duet(self):
+        plan=load(DEMO.with_name('duet.json'))
+        self.assertEqual(plan['count'],180)
+        self.assertEqual([s['frame'] for s in plan['shots']],[1,43,125,155])
+        self.assertEqual([m['cues'] for m in plan['mouths']],[[1,3],[2,4]])
+        self.assertEqual(len(energy(plan['audio'],30,180)),180)
+
+    def test_invalid_stages(self):
+        with tempfile.TemporaryDirectory() as d:
+            path=Path(d)/'bad.json'
+            for data in [{'stage':'unknown'},{'stage':'duet','blend':'other.blend'}]:
+                path.write_text(json.dumps(data))
+                with self.assertRaisesRegex(ValueError,'stage'):
+                    load(path)
