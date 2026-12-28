@@ -60,7 +60,9 @@ def energy(path, fps, count):
 def load(filename):
     path = Path(filename).resolve()
     data = json.loads(path.read_text(encoding='utf-8-sig'))
-    allowed = {'fps','duration','size','audio','captions','blend','shots','tracks','mouths'}
+    if data.get('stage','solo') not in ('solo','duet') or ('stage' in data and data.get('blend')):
+        raise ValueError('Choose a built-in stage or an external blend, never both')
+    allowed = {'stage','fps','duration','size','audio','captions','blend','shots','tracks','mouths'}
     if set(data) - allowed:
         raise ValueError(f'Unknown fields: {set(data)-allowed}')
     fps, duration = data['fps'], data['duration']

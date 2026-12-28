@@ -65,6 +65,9 @@ def animate(s, plan, wav):
         levels = energy(wav,fps,n)
         editor = s.sequence_editor_create()
         strips = editor.strips if hasattr(editor,'strips') else editor.sequences
+        for strip in list(strips):
+            if strip.type == 'SOUND' and strip.name == 'OpenFrame voice':
+                strips.remove(strip)
         ch = 1 + max([item.channel for item in strips] or [0])
         strips.new_sound('OpenFrame voice',str(wav),ch,1)
         for t in plan.get('mouths',[]):
@@ -121,6 +124,8 @@ def build(args, folder, plan):
         import mascot
         bpy.ops.wm.read_factory_settings(use_empty=True)
         mascot.build(bpy.context.scene,plan['fps'],plan['count'])
+        if plan.get('stage') == 'duet':
+            mascot.duet(bpy.context.scene,plan['fps'])
     s=bpy.context.scene
     wav=audio(plan['audio'],folder) if plan.get('audio') else None
     animate(s,plan,wav)
@@ -160,6 +165,8 @@ def main():
     p.add_argument('--optix',action='store_true')
     p.add_argument('--denoise',action='store_true')
     p.add_argument('--render',action='store_true')
+    p.add_argument('--export',action='store_true',help='Export MP4 after a complete render')
+    p.add_argument('--allow-pause',action='store_true',help='Check parent directory for .pause between frames')
     p.add_argument('--resume',action='store_true')
     p.add_argument('--range',nargs=2,type=int,metavar=('FIRST','LAST'))
     args=p.parse_args(sys.argv[sys.argv.index('--')+1:])
@@ -200,6 +207,9 @@ def main():
             target=folder/'frames'/f'{i:06d}.png'
             if args.resume and target.is_file() and target.stat().st_size:
                 continue
+            if args.allow_pause and (folder.parent/'.pause').exists():
+                print('OpenFrame paused',flush=True)
+                return
             tmp=target.with_suffix('.partial.png')
             s.frame_set(i)
             s.render.filepath=str(tmp)
@@ -209,7 +219,12 @@ def main():
                 raise RuntimeError(f'Render stopped at frame {i}')
             os.replace(tmp,target)
             print(f'OpenFrame {i}/{last}  {time.monotonic()-before:.2f}s',flush=True)
-    print('OpenFrame OK:',folder)
+    if args.export:
+        from encode import encode
+        encode(folder)
+        if plan.get('captions'):
+            encode(folder, burn=True)
+    print('OpenFrame OK:',folder,flush=True)
 
 
 if __name__=='__main__':

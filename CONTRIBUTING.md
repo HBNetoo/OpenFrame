@@ -8,7 +8,7 @@ Build the bundled example using the first command in the [README](README.md). Op
 
 - Reproduce the launchers on Windows with spaces and non-ASCII characters in the path.
 - Check camera cuts and sound-strip timing on a second Blender version.
-- Add a minimal example that assigns two characters different cues from one voice track.
+- Test the sidebar at different UI scales and verify the A/B/Off assignments with your own SRT.
 
 Please discuss changes to the JSON format in an issue before writing a large patch. For a bug fix, include a small failing case and the command that now works. Keep independent fixes in separate pull requests. Document changes to controls in English and Portuguese where possible.
 

@@ -115,3 +115,60 @@ def build(s, fps, length):
             aim(o,target)
             for prop in ['location','rotation_euler']:
                 o.keyframe_insert(data_path=prop,frame=1+round(sec*fps))
+
+
+def duet(s, fps):
+    """Reuse the base rig, with a smaller partner and a separate set of keys."""
+    def pose(obj, path, index, values):
+        for at, val in values:
+            getattr(obj, path)[index] = val
+            obj.keyframe_insert(data_path=path, index=index, frame=1 + round(at * fps))
+
+    lead = s.objects['Float']
+    lead.animation_data_clear()
+    parts = [lead, *lead.children_recursive]
+    clones = {}
+    for part in parts:
+        other = part.copy()
+        other.name = 'Pip ' + part.name
+        if part.data:
+            other.data = part.data.copy()
+        if other.animation_data and other.animation_data.action:
+            other.animation_data.action = other.animation_data.action.copy()
+        s.collection.objects.link(other)
+        clones[part] = other
+    for part, other in clones.items():
+        if part.parent:
+            other.parent = clones[part.parent]
+        if other.type == 'MESH':
+            mat = other.data.materials[0].name
+            swap = {'Vermilion':'Iridescent', 'Signal':'Pulse', 'Pulse':'Signal'}
+            if mat in swap:
+                other.data.materials[0] = bpy.data.materials[swap[mat]]
+    pip = clones[lead]
+    lead.location, pip.location = (-.84,0,1.85), (.84,0,1.58)
+    lead.scale = (.88,)*3
+    pip.scale = (.72,)*3
+    lead.rotation_euler.z, pip.rotation_euler.z = .38,-.38
+    pose(lead,'location',2,[(0,1.75),(.8,1.94),(1.8,1.81),(2.7,1.94),(3.9,1.74),(4.6,1.88),(5.5,1.68),(6,1.78)])
+    pose(pip,'location',2,[(0,1.47),(.8,1.65),(1.58,1.51),(2.17,1.74),(3.1,1.54),(4.1,1.72),(4.75,1.62),(5.14,1.47),(5.45,1.98),(5.78,3.55),(6,5.1)])
+    pose(pip,'rotation_euler',1,[(0,-.08),(1.5,.02),(2.35,-.18),(3.1,0),(4.4,-.12),(5.1,0),(5.82,.54)])
+    pose(s.objects['Head'],'rotation_euler',0,[(0,.05),(1,.17),(1.6,0),(2.52,.19),(3.4,-.04),(4.4,.12),(5.15,.03),(5.8,-.85)])
+    pose(s.objects['Pip Head'],'rotation_euler',1,[(0,-.06),(1.44,0),(1.85,-.3),(2.35,0),(3.72,.11),(4.4,0),(4.8,.2),(5.23,-.02)])
+    pose(s.objects['Port arm'],'rotation_euler',1,[(0,.15),(.56,2.42),(.85,1.89),(1.13,2.38),(1.5,.11),(3,.5),(4,.16),(5.2,.23),(5.74,1.3)])
+    pose(s.objects['Pip Starboard arm'],'rotation_euler',1,[(0,-.17),(1.5,-.1),(1.96,-1.4),(2.4,-.36),(4.2,-.13),(4.9,-1.1),(5.27,-.05)])
+    for name, start, end, x, distance, z in [
+            ('Portrait',0,1.4,-.97,4.65,2.04),('Wide',1.4,4.12,0,8.84,1.95),
+            ('Orbit',4.12,5.13,.96,4.09,1.82),('Two shot',5.13,6,0,8.55,2.09)]:
+        if name=='Two shot':
+            cam=bpy.data.objects.new(name,bpy.data.cameras.new(name))
+            s.collection.objects.link(cam)
+        else:
+            cam=s.objects[name]
+            cam.animation_data_clear()
+        cam.data.lens=44
+        for at, shift in [(start,-.17),(end,.17)]:
+            cam.location=(x+shift,-distance+shift,z+.28)
+            cam.rotation_euler=(Vector((x,0,z))-cam.location).to_track_quat('-Z','Y').to_euler()
+            for attr in ('location','rotation_euler'):
+                cam.keyframe_insert(data_path=attr,frame=1+round(at*fps))
