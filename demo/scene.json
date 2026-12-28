@@ -1,0 +1,16 @@
+{
+  "fps": 30, "size": [1080,1920], "duration": 5.4,
+  "audio":"voice.wav", "captions":"voice.srt",
+  "shots":[
+    {"at":0,"name":"Signal","camera":"Portrait"},
+    {"at":2.1,"name":"Ready","camera":"Wide"},
+    {"at":4.1,"name":"Launch","camera":"Orbit"}
+  ],
+  "mouths":[{"object":"Mouth","axis":"Z","gain":6,"cues":[1,2]}],
+  "tracks":[
+    {"object":"Head","property":"rotation_degrees","axis":"Y","keys":[[0,10],[0.5,-9],[0.95,-4],[1.55,9],[2.1,4],[2.8,-5],[3.4,5],[3.85,-8],[4.34,-15],[5.36,1]]},
+    {"object":"Head","property":"rotation_degrees","axis":"X","keys":[[0,8],[0.6,-4],[1.35,3],[2,-5],[2.85,7],[3.1,-2],[3.6,9],[4.28,-14],[5.36,-7]]},
+    {"object":"Port arm","property":"rotation_degrees","axis":"Y","keys":[[0,12],[0.41,135],[0.65,159],[0.93,117],[1.2,155],[1.8,34],[2.6,18],[3.86,6],[4.26,83],[5.36,44]]},
+    {"object":"Starboard arm","property":"rotation_degrees","axis":"Y","keys":[[0,-15],[1,-30],[2.5,-16],[3.2,-74],[3.8,-12],[4.25,-120],[4.85,-93],[5.36,-67]]}
+  ]
+}
