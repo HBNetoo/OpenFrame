@@ -1,0 +1,10 @@
+build/
+*.blend*
+*.mp4
+*.wav
+!demo/voice.wav
+*.mp3
+__pycache__/
+*.pyc
+.venv/
+.DS_Store
