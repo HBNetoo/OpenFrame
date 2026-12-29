@@ -1,5 +1,7 @@
 # OpenFrame • Guia em português
 
+**Teste uma edição sem renderizar.** [Compare o quadro 51 em duas versões do Duet](https://github.com/HBNetoo/OpenFrame/blob/main/TRY-DUET.md#teste-em-português). Mantenha o áudio, mude o corte de câmera e transforme uma fala em narração. O guia inclui um formulário para relatar seu resultado em português.
+
 ## Instalar o complemento 0.2.0
 
 1. Baixe [OpenFrame-0.2.0-Blender.zip](https://github.com/HBNetoo/OpenFrame/releases/download/v0.2.0/OpenFrame-0.2.0-Blender.zip) e mantenha o arquivo fechado. No Blender 4.3, abra **Edit → Preferences → Add-ons**, escolha **Install from Disk…** no menu, selecione o ZIP e ative o OpenFrame.

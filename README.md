@@ -6,6 +6,8 @@ Turn a voice track and subtitles into editable mouth animation for two character
 
 ![Two robots trade lines before one floats away](docs/preview.gif)
 
+**Try a dialogue edit without rendering.** [Compare frame 51 in two versions of Duet](https://github.com/HBNetoo/OpenFrame/blob/main/TRY-DUET.md). Keep the voice, change the camera cut and turn a reply into offscreen narration. [Share your test result](https://github.com/HBNetoo/OpenFrame/blob/main/TRY-DUET.md#share-a-result).
+
 ## Install and try Duet
 
 1. In Blender 4.3, open **Edit → Preferences → Add-ons**. From the dropdown choose **Install from Disk…** and select **OpenFrame-0.2.0-Blender.zip** from the release assets. Keep it zipped. Enable OpenFrame.
